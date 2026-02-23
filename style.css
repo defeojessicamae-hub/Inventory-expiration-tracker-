@@ -1,0 +1,227 @@
+/* GENERAL */
+*{box-sizing:border-box;font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif}
+body{margin:0;background:linear-gradient(135deg,#eef2ff,#dbeafe);color:#1f2937}
+
+/* APP */
+.screen{display:none;padding:20px;padding-bottom:100px}
+.screen.active{display:block}
+
+/* DASHBOARD */
+.cards{display:grid;grid-template-columns:repeat(2,1fr);gap:16px}
+.card{aspect-ratio:1/1;background:rgba(255,255,255,.8);backdrop-filter:blur(10px);border-radius:20px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;box-shadow:0 10px 25px rgba(0,0,0,0.08)}
+.icon-box{width:50px;height:50px;border-radius:50%;display:flex;align-items:center;justify-content:center}
+.total-icon{background:#dbeafe;color:#2563eb}
+.expired-icon{background:#fee2e2;color:#ef4444}
+.soon-icon{background:#fef3c7;color:#f59e0b}
+.safe-icon{background:#dcfce7;color:#22c55e}
+.card span{font-size:14px;color:#6b7280}
+.card b{font-size:24px}
+
+/* INPUTS */
+input,select{width:100%;padding:14px;margin-top:12px;border-radius:16px;border:none;background:white;box-shadow:0 4px 10px rgba(0,0,0,0.05)}
+button{width:100%;padding:14px;margin-top:12px;border-radius:16px;border:none;background:linear-gradient(135deg,#2563eb,#4f46e5);color:white;cursor:pointer}
+
+/* INVENTORY */
+.item{background:rgba(255,255,255,.8);margin-top:12px;padding:14px;border-radius:18px}
+.badge{padding:4px 10px;border-radius:10px;font-size:12px;font-weight:600;margin-left:8px}
+.badge.safe{background:#dcfce7;color:#166534}
+.badge.expiring{background:#fef3c7;color:#92400e}
+.badge.expired{background:#fee2e2;color:#991b1b}
+
+/* SIDEBAR */
+.app-layout{display:flex;min-height:100vh}
+.sidebar{width:240px;background:white;padding:20px;box-shadow:4px 0 20px rgba(0,0,0,.05);display:flex;flex-direction:column;gap:12px}
+.sidebar .logo{margin-bottom:20px}
+.sidebar button{text-align:left;background:none;color:#374151;padding:12px;border-radius:12px;font-size:15px;display:flex;gap:10px;align-items:center;cursor:pointer}
+.sidebar button:hover{background:#eef2ff}
+
+/* MAIN CONTENT */
+.main-content{flex:1;padding:30px;background:#f6f8fb}
+
+/* POPUP FORM */
+.popup{display:none;position:fixed;top:0;left:0;width:100%;height:100%;background:rgba(0,0,0,0.5);justify-content:center;align-items:center}
+.popup-content{
+background:white;
+padding:20px;
+width:90%;
+max-width:350px;
+border-radius:16px;
+}
+.popup-content input,.popup-content select{width:100%;padding:10px;margin-top:6px;border-radius:12px;border:1px solid #ccc}
+.popup-content button{margin-top:10px;padding:12px;border:none;border-radius:12px;cursor:pointer}
+.popup-content .close{background:red;color:white}
+
+/* FILTER CONTAINER */
+#filters{
+display:flex;
+gap:6px;
+flex-wrap:wrap;
+margin-top:8px;
+}
+
+/* ALL FILTER BUTTONS (including ALL default) */
+#filters button{
+
+width:auto !important;
+padding:4px 10px !important;
+
+margin-top:0 !important;
+
+font-size:12px;
+
+border-radius:8px;
+
+background:#e5e7eb;
+color:#374151;
+
+cursor:pointer;
+
+}
+
+/* ACTIVE */
+#filters button.active{
+
+background:#2563eb;
+color:white;
+
+}
+
+/* DELETE BUTTON */
+#filters button.delete{
+
+background:#fee2e2;
+color:#b91c1c;
+
+padding:4px 8px !important;
+
+}
+
+/* EMPTY STATE */
+.empty{text-align:center;opacity:.6;padding:30px}
+
+/* RIPPLE EFFECT */
+button{position:relative;overflow:hidden}
+.ripple{position:absolute;border-radius:50%;transform:scale(0);animation:ripple-animation 0.6s linear;background:rgba(255,255,255,0.6)}
+@keyframes ripple-animation{to{transform:scale(4);opacity:0}}
+
+/* ALERT SUMMARY */
+.alert-summary{
+display:grid;
+grid-template-columns:repeat(2,1fr);
+gap:16px;
+margin-bottom:20px;
+}
+
+.alert-card{
+display:flex;
+align-items:center;
+gap:12px;
+padding:16px;
+border-radius:16px;
+font-weight:600;
+}
+
+.alert-card i{
+font-size:24px;
+}
+
+.alert-card.expired{
+background:#fee2e2;
+color:#b91c1c;
+}
+
+.alert-card.soon{
+background:#fef3c7;
+color:#b45309;
+}
+
+/* ALERT GROUP */
+.alert-group{
+margin-top:20px;
+background:white;
+border-radius:16px;
+overflow:hidden;
+box-shadow:0 4px 10px rgba(0,0,0,0.05);
+}
+
+.alert-group-header{
+padding:12px 16px;
+font-weight:600;
+background:#f9fafb;
+}
+
+.alert-item{
+padding:14px 16px;
+border-top:1px solid #eee;
+display:flex;
+justify-content:space-between;
+align-items:center;
+}
+
+.alert-item small{
+opacity:.6;
+}
+
+.item{
+display:flex;
+justify-content:space-between;
+align-items:center;
+gap:10px;
+flex-wrap:nowrap;
+}
+
+/* INVENTORY CARD */
+.inventory-card {
+  background: #ecfdf5;
+  border: 1px solid #22c55e;
+  padding: 16px;
+  border-radius: 16px;
+  position: relative; /* For delete button */
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+/* Delete button inside card */
+.inventory-card .delete-btn {
+  position: absolute;
+  top: 8px;
+  right: 8px;
+  background: #ef4444;
+  color: white;
+  border: none;
+  border-radius: 50%;
+  width: 24px;
+  height: 24px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  font-size: 14px;
+  padding: 0;
+}
+
+.inventory-card .delete-btn:hover {
+  background: #dc2626;
+}
+
+/* LOGO FIX */
+
+.logo-container{
+display:flex;
+align-items:center;
+gap:10px;
+margin-bottom:20px;
+}
+
+.logo-img{
+width:40px;
+height:40px;
+}
+
+.logo-text{
+font-size:18px;
+font-weight:bold;
+margin:0;
+color:#111;
+}
